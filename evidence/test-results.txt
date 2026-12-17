@@ -1,0 +1,43 @@
+
+1. Normal race
+   First 9 turns: ABCABCABC
+   [PASS] turns follow the cyclic order
+   [PASS] finishing order is B, A, C
+
+2. Different time quantum
+   Quantum 1: Car A moves 5 units per turn, 60 turns in the race
+   [PASS] progress is 5 x 1
+   Quantum 2: Car A moves 10 units per turn, 31 turns in the race
+   [PASS] progress is 5 x 2
+   Quantum 5: Car A moves 25 units per turn, 12 turns in the race
+   [PASS] progress is 5 x 5
+
+3. Car finishes early
+   Car B finished in cycle 8
+   Car A finished in cycle 10
+   Car C finished in cycle 13
+   [PASS] finished cars get no more turns
+
+4. Simultaneous access
+   [PASS] no lost updates in 200 races with 10 cars
+   [PASS] no car moves before it gets a turn
+   [PASS] waiting cars are asleep (no busy waiting)
+
+5. Race termination
+   Last turn: cycle 13, total turns 31
+   [PASS] race is over and all cars finished
+   [PASS] total turns are 10 + 8 + 13 = 31
+   [PASS] stopping mid-race ends every thread
+
+6. Thread cleanup
+   Car A: TERMINATED
+   Car B: TERMINATED
+   Car C: TERMINATED
+   [PASS] all car threads are terminated
+
+Bonus. Random breakdowns
+   Breakdowns: 547
+   [PASS] blocked cars do not move
+   [PASS] all cars still finish
+
+ALL TESTS PASSED
