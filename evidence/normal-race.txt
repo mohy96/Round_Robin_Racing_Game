@@ -1,1 +1,120 @@
+Number of cars [3-10, default 3]: Finish line (units) [10-1000, default 100]: Time quantum (steps per turn) [1-100, default 2]: Speed of Car A (units per step) [1-50, default 5]: Speed of Car B (units per step) [1-50, default 7]: Speed of Car C (units per step) [1-50, default 4]: Breakdown chance in % (0 = off) [0-50, default 0]: 
+===== ROUND-ROBIN RACE =====
+Finish line : 100 units
+Quantum     : 2 steps per turn
+Breakdowns  : 0%
+Car A       : speed 5 units/step, position 0
+Car B       : speed 7 units/step, position 0
+Car C       : speed 4 units/step, position 0
 
+--- Cycle 1 ---
+Turn: Car A  0 -> 10
+Turn: Car B  0 -> 14
+Turn: Car C  0 -> 8
+Car A |====....................................|  10 WAITING
+Car B |=====...................................|  14 WAITING
+Car C |===.....................................|   8 WAITING
+
+--- Cycle 2 ---
+Turn: Car A  10 -> 20
+Turn: Car B  14 -> 28
+Turn: Car C  8 -> 16
+Car A |========................................|  20 WAITING
+Car B |===========.............................|  28 WAITING
+Car C |======..................................|  16 WAITING
+
+--- Cycle 3 ---
+Turn: Car A  20 -> 30
+Turn: Car B  28 -> 42
+Turn: Car C  16 -> 24
+Car A |============............................|  30 WAITING
+Car B |================........................|  42 WAITING
+Car C |=========...............................|  24 WAITING
+
+--- Cycle 4 ---
+Turn: Car A  30 -> 40
+Turn: Car B  42 -> 56
+Turn: Car C  24 -> 32
+Car A |================........................|  40 WAITING
+Car B |======================..................|  56 WAITING
+Car C |============............................|  32 WAITING
+
+--- Cycle 5 ---
+Turn: Car A  40 -> 50
+Turn: Car B  56 -> 70
+Turn: Car C  32 -> 40
+Car A |====================....................|  50 WAITING
+Car B |============================............|  70 WAITING
+Car C |================........................|  40 WAITING
+
+--- Cycle 6 ---
+Turn: Car A  50 -> 60
+Turn: Car B  70 -> 84
+Turn: Car C  40 -> 48
+Car A |========================................|  60 WAITING
+Car B |=================================.......|  84 WAITING
+Car C |===================.....................|  48 WAITING
+
+--- Cycle 7 ---
+Turn: Car A  60 -> 70
+Turn: Car B  84 -> 98
+Turn: Car C  48 -> 56
+Car A |============================............|  70 WAITING
+Car B |=======================================.|  98 WAITING
+Car C |======================..................|  56 WAITING
+
+--- Cycle 8 ---
+Turn: Car A  70 -> 80
+Turn: Car B  98 -> 105
+*** Car B WINS THE RACE! ***
+Turn: Car C  56 -> 64
+Car A |================================........|  80 WAITING
+Car B |========================================| 105 FINISHED
+Car C |=========================...............|  64 WAITING
+
+--- Cycle 9 ---
+Turn: Car A  80 -> 90
+Skip: Car B  already finished
+Turn: Car C  64 -> 72
+Car A |====================================....|  90 WAITING
+Car B |========================================| 105 FINISHED
+Car C |============================............|  72 WAITING
+
+--- Cycle 10 ---
+Turn: Car A  90 -> 100
+Skip: Car B  already finished
+Turn: Car C  72 -> 80
+Car A |========================================| 100 FINISHED
+Car B |========================================| 105 FINISHED
+Car C |================================........|  80 WAITING
+
+--- Cycle 11 ---
+Skip: Car A  already finished
+Skip: Car B  already finished
+Turn: Car C  80 -> 88
+Car A |========================================| 100 FINISHED
+Car B |========================================| 105 FINISHED
+Car C |===================================.....|  88 WAITING
+
+--- Cycle 12 ---
+Skip: Car A  already finished
+Skip: Car B  already finished
+Turn: Car C  88 -> 96
+Car A |========================================| 100 FINISHED
+Car B |========================================| 105 FINISHED
+Car C |======================================..|  96 WAITING
+
+--- Cycle 13 ---
+Skip: Car A  already finished
+Skip: Car B  already finished
+Turn: Car C  96 -> 100
+Car A |========================================| 100 FINISHED
+Car B |========================================| 105 FINISHED
+Car C |========================================| 100 FINISHED
+
+===== FINAL RESULTS =====
+Winner: Car B
+1. Car B  final position 105, turns used 8
+2. Car A  final position 100, turns used 10
+3. Car C  final position 100, turns used 13
+All 3 car threads have ended.

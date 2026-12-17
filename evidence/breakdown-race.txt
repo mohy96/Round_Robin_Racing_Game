@@ -1,0 +1,380 @@
+Number of cars [3-10, default 3]: Please enter a whole number from 3 to 10.
+Number of cars [3-10, default 3]: Please enter a whole number from 3 to 10.
+Number of cars [3-10, default 3]: Finish line (units) [10-1000, default 100]: Time quantum (steps per turn) [1-100, default 2]: Speed of Car A (units per step) [1-50, default 5]: Speed of Car B (units per step) [1-50, default 7]: Speed of Car C (units per step) [1-50, default 4]: Speed of Car D (units per step) [1-50, default 6]: Breakdown chance in % (0 = off) [0-50, default 0]: 
+===== ROUND-ROBIN RACE =====
+Finish line : 100 units
+Quantum     : 1 steps per turn
+Breakdowns  : 30%
+Car A       : speed 5 units/step, position 0
+Car B       : speed 7 units/step, position 0
+Car C       : speed 4 units/step, position 0
+Car D       : speed 6 units/step, position 0
+
+--- Cycle 1 ---
+Turn: Car A  0 -> 5
+Turn: Car B  0 -> 7
+Turn: Car C  0 -> 4
+Turn: Car D  broke down, loses this turn
+Car A |==......................................|   5 WAITING
+Car B |==......................................|   7 WAITING
+Car C |=.......................................|   4 WAITING
+Car D |........................................|   0 BLOCKED
+
+--- Cycle 2 ---
+Turn: Car A  5 -> 10
+Turn: Car B  broke down, loses this turn
+Turn: Car C  4 -> 8
+Turn: Car D  0 -> 6
+Car A |====....................................|  10 WAITING
+Car B |==......................................|   7 BLOCKED
+Car C |===.....................................|   8 WAITING
+Car D |==......................................|   6 WAITING
+
+--- Cycle 3 ---
+Turn: Car A  broke down, loses this turn
+Turn: Car B  broke down, loses this turn
+Turn: Car C  broke down, loses this turn
+Turn: Car D  6 -> 12
+Car A |====....................................|  10 BLOCKED
+Car B |==......................................|   7 BLOCKED
+Car C |===.....................................|   8 BLOCKED
+Car D |====....................................|  12 WAITING
+
+--- Cycle 4 ---
+Turn: Car A  10 -> 15
+Turn: Car B  broke down, loses this turn
+Turn: Car C  broke down, loses this turn
+Turn: Car D  12 -> 18
+Car A |======..................................|  15 WAITING
+Car B |==......................................|   7 BLOCKED
+Car C |===.....................................|   8 BLOCKED
+Car D |=======.................................|  18 WAITING
+
+--- Cycle 5 ---
+Turn: Car A  15 -> 20
+Turn: Car B  broke down, loses this turn
+Turn: Car C  8 -> 12
+Turn: Car D  18 -> 24
+Car A |========................................|  20 WAITING
+Car B |==......................................|   7 BLOCKED
+Car C |====....................................|  12 WAITING
+Car D |=========...............................|  24 WAITING
+
+--- Cycle 6 ---
+Turn: Car A  20 -> 25
+Turn: Car B  broke down, loses this turn
+Turn: Car C  12 -> 16
+Turn: Car D  24 -> 30
+Car A |==========..............................|  25 WAITING
+Car B |==......................................|   7 BLOCKED
+Car C |======..................................|  16 WAITING
+Car D |============............................|  30 WAITING
+
+--- Cycle 7 ---
+Turn: Car A  broke down, loses this turn
+Turn: Car B  7 -> 14
+Turn: Car C  16 -> 20
+Turn: Car D  30 -> 36
+Car A |==========..............................|  25 BLOCKED
+Car B |=====...................................|  14 WAITING
+Car C |========................................|  20 WAITING
+Car D |==============..........................|  36 WAITING
+
+--- Cycle 8 ---
+Turn: Car A  broke down, loses this turn
+Turn: Car B  14 -> 21
+Turn: Car C  broke down, loses this turn
+Turn: Car D  36 -> 42
+Car A |==========..............................|  25 BLOCKED
+Car B |========................................|  21 WAITING
+Car C |========................................|  20 BLOCKED
+Car D |================........................|  42 WAITING
+
+--- Cycle 9 ---
+Turn: Car A  25 -> 30
+Turn: Car B  broke down, loses this turn
+Turn: Car C  20 -> 24
+Turn: Car D  42 -> 48
+Car A |============............................|  30 WAITING
+Car B |========................................|  21 BLOCKED
+Car C |=========...............................|  24 WAITING
+Car D |===================.....................|  48 WAITING
+
+--- Cycle 10 ---
+Turn: Car A  30 -> 35
+Turn: Car B  broke down, loses this turn
+Turn: Car C  24 -> 28
+Turn: Car D  48 -> 54
+Car A |==============..........................|  35 WAITING
+Car B |========................................|  21 BLOCKED
+Car C |===========.............................|  28 WAITING
+Car D |=====================...................|  54 WAITING
+
+--- Cycle 11 ---
+Turn: Car A  35 -> 40
+Turn: Car B  21 -> 28
+Turn: Car C  broke down, loses this turn
+Turn: Car D  broke down, loses this turn
+Car A |================........................|  40 WAITING
+Car B |===========.............................|  28 WAITING
+Car C |===========.............................|  28 BLOCKED
+Car D |=====================...................|  54 BLOCKED
+
+--- Cycle 12 ---
+Turn: Car A  40 -> 45
+Turn: Car B  28 -> 35
+Turn: Car C  28 -> 32
+Turn: Car D  54 -> 60
+Car A |==================......................|  45 WAITING
+Car B |==============..........................|  35 WAITING
+Car C |============............................|  32 WAITING
+Car D |========================................|  60 WAITING
+
+--- Cycle 13 ---
+Turn: Car A  45 -> 50
+Turn: Car B  35 -> 42
+Turn: Car C  32 -> 36
+Turn: Car D  60 -> 66
+Car A |====================....................|  50 WAITING
+Car B |================........................|  42 WAITING
+Car C |==============..........................|  36 WAITING
+Car D |==========================..............|  66 WAITING
+
+--- Cycle 14 ---
+Turn: Car A  broke down, loses this turn
+Turn: Car B  42 -> 49
+Turn: Car C  broke down, loses this turn
+Turn: Car D  66 -> 72
+Car A |====================....................|  50 BLOCKED
+Car B |===================.....................|  49 WAITING
+Car C |==============..........................|  36 BLOCKED
+Car D |============================............|  72 WAITING
+
+--- Cycle 15 ---
+Turn: Car A  50 -> 55
+Turn: Car B  49 -> 56
+Turn: Car C  36 -> 40
+Turn: Car D  72 -> 78
+Car A |======================..................|  55 WAITING
+Car B |======================..................|  56 WAITING
+Car C |================........................|  40 WAITING
+Car D |===============================.........|  78 WAITING
+
+--- Cycle 16 ---
+Turn: Car A  55 -> 60
+Turn: Car B  56 -> 63
+Turn: Car C  40 -> 44
+Turn: Car D  78 -> 84
+Car A |========================................|  60 WAITING
+Car B |=========================...............|  63 WAITING
+Car C |=================.......................|  44 WAITING
+Car D |=================================.......|  84 WAITING
+
+--- Cycle 17 ---
+Turn: Car A  60 -> 65
+Turn: Car B  63 -> 70
+Turn: Car C  44 -> 48
+Turn: Car D  84 -> 90
+Car A |==========================..............|  65 WAITING
+Car B |============================............|  70 WAITING
+Car C |===================.....................|  48 WAITING
+Car D |====================================....|  90 WAITING
+
+--- Cycle 18 ---
+Turn: Car A  65 -> 70
+Turn: Car B  broke down, loses this turn
+Turn: Car C  48 -> 52
+Turn: Car D  90 -> 96
+Car A |============================............|  70 WAITING
+Car B |============================............|  70 BLOCKED
+Car C |====================....................|  52 WAITING
+Car D |======================================..|  96 WAITING
+
+--- Cycle 19 ---
+Turn: Car A  70 -> 75
+Turn: Car B  70 -> 77
+Turn: Car C  52 -> 56
+Turn: Car D  96 -> 102
+*** Car D WINS THE RACE! ***
+Car A |==============================..........|  75 WAITING
+Car B |==============================..........|  77 WAITING
+Car C |======================..................|  56 WAITING
+Car D |========================================| 102 FINISHED
+
+--- Cycle 20 ---
+Turn: Car A  75 -> 80
+Turn: Car B  77 -> 84
+Turn: Car C  56 -> 60
+Skip: Car D  already finished
+Car A |================================........|  80 WAITING
+Car B |=================================.......|  84 WAITING
+Car C |========================................|  60 WAITING
+Car D |========================================| 102 FINISHED
+
+--- Cycle 21 ---
+Turn: Car A  broke down, loses this turn
+Turn: Car B  84 -> 91
+Turn: Car C  60 -> 64
+Skip: Car D  already finished
+Car A |================================........|  80 BLOCKED
+Car B |====================================....|  91 WAITING
+Car C |=========================...............|  64 WAITING
+Car D |========================================| 102 FINISHED
+
+--- Cycle 22 ---
+Turn: Car A  80 -> 85
+Turn: Car B  91 -> 98
+Turn: Car C  64 -> 68
+Skip: Car D  already finished
+Car A |==================================......|  85 WAITING
+Car B |=======================================.|  98 WAITING
+Car C |===========================.............|  68 WAITING
+Car D |========================================| 102 FINISHED
+
+--- Cycle 23 ---
+Turn: Car A  85 -> 90
+Turn: Car B  98 -> 105
+Turn: Car C  68 -> 72
+Skip: Car D  already finished
+Car A |====================================....|  90 WAITING
+Car B |========================================| 105 FINISHED
+Car C |============================............|  72 WAITING
+Car D |========================================| 102 FINISHED
+
+--- Cycle 24 ---
+Turn: Car A  90 -> 95
+Skip: Car B  already finished
+Turn: Car C  72 -> 76
+Skip: Car D  already finished
+Car A |======================================..|  95 WAITING
+Car B |========================================| 105 FINISHED
+Car C |==============================..........|  76 WAITING
+Car D |========================================| 102 FINISHED
+
+--- Cycle 25 ---
+Turn: Car A  broke down, loses this turn
+Skip: Car B  already finished
+Turn: Car C  broke down, loses this turn
+Skip: Car D  already finished
+Car A |======================================..|  95 BLOCKED
+Car B |========================================| 105 FINISHED
+Car C |==============================..........|  76 BLOCKED
+Car D |========================================| 102 FINISHED
+
+--- Cycle 26 ---
+Turn: Car A  broke down, loses this turn
+Skip: Car B  already finished
+Turn: Car C  broke down, loses this turn
+Skip: Car D  already finished
+Car A |======================================..|  95 BLOCKED
+Car B |========================================| 105 FINISHED
+Car C |==============================..........|  76 BLOCKED
+Car D |========================================| 102 FINISHED
+
+--- Cycle 27 ---
+Turn: Car A  95 -> 100
+Skip: Car B  already finished
+Turn: Car C  76 -> 80
+Skip: Car D  already finished
+Car A |========================================| 100 FINISHED
+Car B |========================================| 105 FINISHED
+Car C |================================........|  80 WAITING
+Car D |========================================| 102 FINISHED
+
+--- Cycle 28 ---
+Skip: Car A  already finished
+Skip: Car B  already finished
+Turn: Car C  80 -> 84
+Skip: Car D  already finished
+Car A |========================================| 100 FINISHED
+Car B |========================================| 105 FINISHED
+Car C |=================================.......|  84 WAITING
+Car D |========================================| 102 FINISHED
+
+--- Cycle 29 ---
+Skip: Car A  already finished
+Skip: Car B  already finished
+Turn: Car C  84 -> 88
+Skip: Car D  already finished
+Car A |========================================| 100 FINISHED
+Car B |========================================| 105 FINISHED
+Car C |===================================.....|  88 WAITING
+Car D |========================================| 102 FINISHED
+
+--- Cycle 30 ---
+Skip: Car A  already finished
+Skip: Car B  already finished
+Turn: Car C  broke down, loses this turn
+Skip: Car D  already finished
+Car A |========================================| 100 FINISHED
+Car B |========================================| 105 FINISHED
+Car C |===================================.....|  88 BLOCKED
+Car D |========================================| 102 FINISHED
+
+--- Cycle 31 ---
+Skip: Car A  already finished
+Skip: Car B  already finished
+Turn: Car C  broke down, loses this turn
+Skip: Car D  already finished
+Car A |========================================| 100 FINISHED
+Car B |========================================| 105 FINISHED
+Car C |===================================.....|  88 BLOCKED
+Car D |========================================| 102 FINISHED
+
+--- Cycle 32 ---
+Skip: Car A  already finished
+Skip: Car B  already finished
+Turn: Car C  broke down, loses this turn
+Skip: Car D  already finished
+Car A |========================================| 100 FINISHED
+Car B |========================================| 105 FINISHED
+Car C |===================================.....|  88 BLOCKED
+Car D |========================================| 102 FINISHED
+
+--- Cycle 33 ---
+Skip: Car A  already finished
+Skip: Car B  already finished
+Turn: Car C  88 -> 92
+Skip: Car D  already finished
+Car A |========================================| 100 FINISHED
+Car B |========================================| 105 FINISHED
+Car C |====================================....|  92 WAITING
+Car D |========================================| 102 FINISHED
+
+--- Cycle 34 ---
+Skip: Car A  already finished
+Skip: Car B  already finished
+Turn: Car C  broke down, loses this turn
+Skip: Car D  already finished
+Car A |========================================| 100 FINISHED
+Car B |========================================| 105 FINISHED
+Car C |====================================....|  92 BLOCKED
+Car D |========================================| 102 FINISHED
+
+--- Cycle 35 ---
+Skip: Car A  already finished
+Skip: Car B  already finished
+Turn: Car C  92 -> 96
+Skip: Car D  already finished
+Car A |========================================| 100 FINISHED
+Car B |========================================| 105 FINISHED
+Car C |======================================..|  96 WAITING
+Car D |========================================| 102 FINISHED
+
+--- Cycle 36 ---
+Skip: Car A  already finished
+Skip: Car B  already finished
+Turn: Car C  96 -> 100
+Skip: Car D  already finished
+Car A |========================================| 100 FINISHED
+Car B |========================================| 105 FINISHED
+Car C |========================================| 100 FINISHED
+Car D |========================================| 102 FINISHED
+
+===== FINAL RESULTS =====
+Winner: Car D
+1. Car D  final position 102, turns used 19
+2. Car B  final position 105, turns used 23
+3. Car A  final position 100, turns used 27
+4. Car C  final position 100, turns used 36
+All 4 car threads have ended.
